@@ -60,7 +60,7 @@ html_show_sourcelink = False
 
 # if want to add top nav for canann, enable this.
 # html_css_files = ['topbar.css']
-html_css_files = ['topbar.css', 'custom-theme.css','auto-nums.css']
+html_css_files = ['topbar.css', 'custom-theme.css','auto-nums.css', 'kdocs-ai-assistant.css']
 
 html_js_files = [
     'transform.js'
@@ -70,8 +70,16 @@ html_js_files = [
 # 配合 _static/custom-theme.css 里隐藏掉的 .theme-switch-button 按钮，
 # 两者必须同时配置：只隐藏按钮而不固定 default_mode 的话，系统是暗色模式的访客
 # 页面会被动显示为暗色，却没有按钮能再切回亮色。
+#
+# kdocs_ai_chip / kdocs_ai_sdk：AI 助手（小K）固定上下文，由
+# _templates/layout.html 读取注入 window.KDOCS_AI_FIXED_CONTEXT，
+# 本项目内容固定是 K210 CanMV（MicroPython），直接指定可以避免机器人
+# 反问，提高回答准确性（bbs-frontend 仓库 docs/站点对接文档.md 第
+# 4.3/11.1节）。
 html_context = {
     "default_mode": "light",
+    "kdocs_ai_chip": "k210",
+    "kdocs_ai_sdk": "canmv",
 }
 
 html_theme_options = {
